@@ -12,7 +12,7 @@ const area=(key,label,value)=>'<label>'+label+'<textarea name="'+key+'" rows="3"
 const form=(key,body,label='Salvar',target='')=>'<form class="panel" data-form="'+key+'" data-key="'+esc(target)+'">'+body+'<button class="primary">'+label+'</button></form>';
 const person=(s,k)=>s.clients.find(c=>c.id===k),pro=(s,k)=>s.staff.find(p=>p.id===k),appt=(s,k)=>s.appts.find(a=>a.id===k);
 const choices=arr=>arr.map(x=>[x.id,x.name]),plain=arr=>arr.map(x=>[x,x]),none='<p>Nenhum registro para esta seleção.</p>';
-let s,agendaDay=today(),staff='',week=false,remDay=offset(today(),1),remStaff='',remFilter='',draft={},kind='Lembrete',clientQuery='',busy=false;
+let s,agendaDay=today(),staff='',week=true,remDay=offset(today(),1),remStaff='',remFilter='',draft={},kind='Lembrete',clientQuery='',busy=false;
 const channel=new BroadcastChannel('skye-agenda-changes');
 const currentDraft=()=>{try{return JSON.parse(sessionStorage.getItem('skye-agenda-rascunho'))||{}}catch{return {}}};
 draft=currentDraft();
@@ -21,9 +21,29 @@ function begin(pub,a=null){
  draft={public:pub,request:id(),service:a?.service||'',staff:a?.staff||'',day:a?.day||offset(today(),1),move:a?.id||'',rev:a?.rev,token:pub?a?.token:'',client:a?.client||'',notes:a?.notes||'',start:null};saveDraft();go('marcar');
 }
 function agendaCard(a){return card('<div class="row"><span class="time">'+hour(a.start)+' – '+hour(a.start+a.duration)+'</span><span class="badge">'+esc(a.status)+'</span></div><h3>'+esc(person(s,a.client).name)+'</h3><p>'+esc(a.title)+' · '+esc(pro(s,a.staff).name)+' · '+money(a.price)+'</p>'+(a.notes?'<p>'+esc(a.notes)+'</p>':'')+link('atendimento/'+a.id,'Ver atendimento'))}
+const weekdays=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+function calendarDay(day){
+ const index=(new Date(day+'T12:00:00Z').getUTCDay()+6)%7;
+ const appointments=s.appts.filter(a=>a.day===day&&(!staff||staff===a.staff)).sort((a,b)=>a.start-b.start);
+ const blocks=s.blocks.filter(b=>b.day<=day&&b.until>=day&&(!staff||staff===b.staff));
+ const entries=appointments.map(a=>({start:a.start,html:
+   '<a class="calendar-entry" href="#atendimento/'+esc(a.id)+'"><b>'+hour(a.start)+' – '+hour(a.start+a.duration)+'</b><h3>'+esc(person(s,a.client).name)+'</h3><small>'+esc(a.title)+' · '+esc(pro(s,a.staff).name)+'</small><small class="cal-status">'+esc(a.status)+'</small></a>'}));
+ for(const b of blocks)entries.push({start:b.start,html:'<div class="calendar-block"><b>'+hour(b.start)+' – '+hour(b.end)+'</b><p>Bloqueio · '+esc(pro(s,b.staff).name)+'</p>'+esc(b.reason)+'</div>'});
+ entries.sort((a,b)=>a.start-b.start);
+ const isToday=day===today();
+ return '<section class="calendar-day'+(isToday?' is-today':'')+'"><h2>'+weekdays[index]+' <span>'+date(day).slice(0,5)+'</span>'+(isToday?' <small>Hoje</small>':'')+'</h2><div class="cal-items">'+(entries.map(e=>e.html).join('')||'<small>Sem agendamentos</small>')+'</div></section>';
+}
 function agenda(){
- const list=s.appts.filter(a=>a.day>=agendaDay&&a.day<=offset(agendaDay,week?6:0)&&(!staff||staff===a.staff)).sort((a,b)=>a.day.localeCompare(b.day)||a.start-b.start);
- return '<div class="hero"><h2>Avisar clientes de amanhã</h2><p>'+date(offset(today(),1))+' · '+s.appts.filter(a=>active(a)&&a.day===offset(today(),1)).length+' atendimentos</p>'+btn('openTomorrow','Abrir central de avisos')+'</div><div class="actions">'+btn('manual','Agendar manualmente')+link('cliente','Agendar como cliente')+'</div><div class="grid">'+input('agendaDay','Data da agenda',agendaDay,'date')+select('staff','Profissional',[['','Todos'],...choices(s.staff)],staff)+'</div>'+btn('week',week?'Mostrar dia':'Mostrar semana')+'<h2>'+(week?'Semana a partir de ':'Atendimentos · ')+date(agendaDay)+'</h2>'+(list.map(a=>(week?'<b>'+date(a.day)+'</b>':'')+agendaCard(a)).join('')||none)+s.blocks.filter(b=>b.day<=offset(agendaDay,week?6:0)&&b.until>=agendaDay&&(!staff||staff===b.staff)).map(b=>card('Bloqueio · '+esc(pro(s,b.staff).name)+' · '+hour(b.start)+'–'+hour(b.end)+' · '+esc(b.reason))).join('');
+ const monday=offset(agendaDay,-((new Date(agendaDay+'T12:00:00Z').getUTCDay()+6)%7));
+ const days=week?Array.from({length:7},(_,i)=>offset(monday,i)):[agendaDay];
+ const period=week?date(monday).slice(0,5)+' a '+date(days[6]):date(agendaDay);
+ const tomorrow=offset(today(),1);
+ return '<div class="row"><strong>'+(week?'Semana':'Dia')+' · '+period+'</strong>'+btn('week',week?'Mostrar dia':'Mostrar semana')+'</div>'+
+ '<div class="calendar-nav">'+btn('prevPeriod',week?'← Anterior':'← Dia anterior')+btn('todayCalendar','Hoje')+btn('nextPeriod',week?'Próxima →':'Próximo dia →')+'</div>'+
+ '<div class="grid">'+input('agendaDay','Data da agenda',agendaDay,'date')+select('staff','Profissional',[['','Todos'],...choices(s.staff)],staff)+'</div>'+
+ '<div class="actions">'+btn('manual','Agendar manualmente')+link('cliente','Agendar como cliente')+'</div>'+
+ '<div class="calendar'+(week?' weekly':'')+'">'+days.map(calendarDay).join('')+'</div>'+
+ '<div class="hero"><h2>Avisar clientes de amanhã</h2><p>'+date(tomorrow)+' · '+s.appts.filter(a=>active(a)&&a.day===tomorrow).length+' atendimentos</p>'+btn('openTomorrow','Abrir central de avisos')+'</div>';
 }
 function booking(){
  const services=s.services.filter(v=>v.on&&(!draft.public||v.public)&&s.staff.some(p=>p.on&&v.staff.includes(p.id))),v=services.find(x=>x.id===draft.service);
@@ -91,12 +111,14 @@ document.addEventListener('input',e=>{const el=e.target,f=el.closest('form');if(
  if(f?.dataset.form==='client'&&['phone','name'].includes(el.name)){const data=Object.fromEntries(new FormData(f));$('duplicates').textContent=s.clients.some(c=>c.id!==f.dataset.key&&(c.name.toLowerCase()===data.name.trim().toLowerCase()||data.phone&&c.phone===data.phone))?'Possível duplicidade. Confira a ficha antes de cadastrar outra pessoa.':''}
 });
 document.addEventListener('change',e=>{const {name,value}=e.target;
- if(name==='agendaDay')agendaDay=value;else if(name==='staff'&&!e.target.closest('form'))staff=value;else if(name==='remDay')remDay=value;else if(name==='remStaff')remStaff=value;else if(name==='remFilter')remFilter=value;else if(name==='kind')kind=value;
+ if(name==='agendaDay')agendaDay=value||today();else if(name==='staff'&&!e.target.closest('form'))staff=value;else if(name==='remDay')remDay=value;else if(name==='remStaff')remStaff=value;else if(name==='remFilter')remFilter=value;else if(name==='kind')kind=value;
  else if(['service','bookingStaff','bookingDay','client','slot'].includes(name)&&e.target.closest('[data-form=booking]')){const prop={service:'service',bookingStaff:'staff',bookingDay:'day',client:'client',slot:'start'}[name];draft[prop]=name==='slot'?Number(value):value;if(name==='service')draft.staff='';if(['service','bookingStaff','bookingDay'].includes(name))draft.start=null;saveDraft();if(name==='slot')return}else return;draw()});
 async function action(b){const k=b.dataset.key,act=b.dataset.act,[r]=route(),pub=r==='meu';
  if(act==='public'||act==='manual'){if(draft.request&&!draft.saved&&!draft.move&&draft.public===(act==='public'))return go('marcar');return begin(act==='public')}
  if(act==='openTomorrow'){remDay=offset(today(),1);remStaff='';remFilter='';return go('avisos')}
  if(act==='manageLink'){const url=location.href.split('#')[0]+'#meu/'+k;try{await navigator.clipboard.writeText(url);note('Link individual copiado. Use neste navegador de demonstração.')}catch{note(url)}return}
+ if(act==='todayCalendar'){agendaDay=today();return draw()}
+ if(act==='prevPeriod'||act==='nextPeriod'){agendaDay=offset(agendaDay,(week?7:1)*(act==='prevPeriod'?-1:1));return draw()}
  if(act==='week'){week=!week;return draw()}
  if(act==='today'||act==='tomorrow'){remDay=offset(today(),act==='today'?0:1);remFilter=act==='today'?'pendente':'';return draw()}
  if(act==='share'){const url=location.href.split('#')[0]+'#cliente';try{await navigator.clipboard.writeText(url);note('Link de agendamento copiado.')}catch{note(url)}return}
