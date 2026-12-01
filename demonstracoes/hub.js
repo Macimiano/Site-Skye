@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const demos={
+ agenda:{label:'Barbearias e Salões',caption:'Agenda e avisos pelo celular',url:'demonstracao-agenda/',title:'SKYE Agenda — Barbearias e Salões'},
  moda:{label:'Moda e Acessórios',caption:'Vendas, variações e recebimentos pelo celular',url:'demonstracao-moda/index.html',title:'SKYE Lojas — Moda e Acessórios'},
  acaiteria:{label:'Açaíteria modelo',caption:'Pedidos e personalização de produtos',url:'../demonstracao-acaiteria/',title:'Demonstração de açaíteria com dados fictícios'},
  equipes:{label:'Equipe de vendas',caption:'Carteira, rotas, visitas, cotações, recuperação e desempenho',url:'../demonstracao-equipes/',title:'Demonstração limitada de equipe de vendas com dados fictícios'},
