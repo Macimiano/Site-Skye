@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gestão para lojas de limpeza | SKYE</title>
+  <link rel="stylesheet" href="vitrine.css">
+  <script src="vitrine.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" aria-label="Site da SKYE" target="_top"><img src="../../assets/logo-skye-recortada.png" alt="SKYE"></a>
+    <span>Demonstração interativa</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Gestão para lojas de limpeza</p>
+        <h1>Do balcão ao estoque, na mesma venda.</h1>
+        <p>Monte um pedido de exemplo e veja o preço por volume, a baixa de estoque e o saldo do cliente funcionando juntos.</p>
+      </div>
+      <a class="button primary" href="https://wa.me/5519981588431?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20para%20lojas%20de%20limpeza%20e%20quero%20saber%20mais%20sobre%20a%20SKYE." target="_blank" rel="noopener">Conversar com a SKYE ↗</a>
+    </section>
+    <div class="workspace">
+      <section class="card" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Catálogo de exemplo</h2>
+        <label for="search">Buscar por nome ou código</label>
+        <input id="search" type="search" placeholder="Ex.: detergente">
+        <div id="catalog"></div>
+      </section>
+      <section class="card" aria-labelledby="order-title">
+        <h2 id="order-title">Venda simulada</h2>
+        <p class="muted">Experimente adicionar 6 detergentes para ver o preço por volume.</p>
+        <div id="cart"></div>
+        <form id="checkout">
+          <label for="payment">Como fechar a venda?</label>
+          <select id="payment"><option value="pix">Receber agora · Pix</option><option value="tab">Lançar na conta · Residencial Primavera</option></select>
+          <div class="total"><strong>Total</strong><strong id="total">R$ 0,00</strong></div>
+          <button class="primary" type="submit" disabled>Simular venda</button>
+        </form>
+        <section id="result" hidden aria-labelledby="result-title">
+          <h3 id="result-title" tabindex="-1">Venda simulada concluída</h3>
+          <div id="result-details"></div>
+          <p>Na versão completa, sua equipe acompanha contas de clientes, lotes, validade e reposição por fornecedor.</p>
+          <a class="button primary" href="https://wa.me/5519981588431?text=Ol%C3%A1%21%20Testei%20a%20venda%20na%20vitrine%20da%20SKYE%20e%20quero%20ver%20como%20funcionaria%20na%20minha%20loja." target="_blank" rel="noopener">Quero ver na minha loja ↗</a>
+          <button id="reset" class="secondary" type="button">Refazer simulação</button>
+        </section>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+    <p class="footnote">Dados fictícios. A simulação reinicia ao recarregar a página.</p>
+  </main>
+</body>
+</html>
