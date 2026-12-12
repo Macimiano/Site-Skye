@@ -50,3 +50,6 @@
 }
 .skye-tour-welcome [data-skye-start]{color:white;background:#006458}
 .skye-tour-target:not(:disabled){outline:3px solid #d28b10 !important;outline-offset:2px;scroll-margin-top:125px}
+
+.skye-tour-strip .skye-tour-contact{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border-radius:7px;background:#006458;color:#fff;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none}
+.skye-tour-strip .skye-tour-contact:focus-visible{outline:3px solid #d28b10;outline-offset:2px}

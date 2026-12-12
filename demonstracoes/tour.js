@@ -146,12 +146,19 @@
       controls[0].scrollIntoView({block: 'center'});
     }
   }
-  function render(message = '') {
+  function render(completed = false) {
+    const contact = completed ? 'https://wa.me/5519981588431?text=' + encodeURIComponent(
+      'Olá! Concluí o tour da demonstração de ' + tour.title + ' e gostaria de saber como o sistema funcionaria no meu negócio.'
+    ) : '';
     const step = tour.steps[index];
     strip.innerHTML = step
       ? '<p role="status"><strong>Missão ' + (index + 1) + ' de ' + tour.steps.length + '</strong> <span>' +
         step.instruction + '</span></p><button type="button" data-skye-end>Encerrar tour</button>'
-      : '<p role="status">' + message + '</p><button type="button" data-skye-replay>' + (message ? 'Repetir tour' : 'Ver tour guiado') + '</button>';
+      : completed
+        ? '<p role="status"><strong>Parabéns! Você concluiu o tour.</strong> Quer ver o sistema funcionando no seu negócio?</p>' +
+          '<a class="skye-tour-contact" href="' + contact + '" target="_blank" rel="noopener noreferrer">Falar com a SKYE pelo WhatsApp</a>' +
+          '<button type="button" data-skye-replay>Repetir tour</button>'
+        : '<button type="button" data-skye-replay>Ver tour guiado</button>';
     highlight(true);
   }
   function start() {
@@ -168,9 +175,9 @@
     render();
     strip.querySelector('button').focus({preventScroll:true});
   }
-  function finish(message = '') {
+  function finish(completed = false) {
     index = -1;
-    render(message);
+    render(completed);
   }
   function progress(event) {
     const step = tour.steps[index];
@@ -183,7 +190,7 @@
       transitionPending = false;
       if (index !== current) return;
       index++;
-      if (index >= tour.steps.length) finish('Tour concluído! Continue explorando a demonstração.');
+      if (index >= tour.steps.length) finish(true);
       else render();
     }, 0);
   }
