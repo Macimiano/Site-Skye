@@ -8,6 +8,14 @@
   const nav = view => '[data-action="navigate"][data-view="' + view + '"]';
 
   const tours = {
+    people: {
+      title: 'Skye People',
+      steps: [
+        click('#action','Confira a resposta e encaminhe a candidatura para entrevista.'),
+        click('#clock','Abra Ponto e horas para conferir a jornada da equipe.'),
+        click('#action','Aprove as horas extras e confira o novo saldo no banco de horas.')
+      ]
+    },
     limpeza: {
       title: 'Loja de produtos de limpeza',
       steps: [

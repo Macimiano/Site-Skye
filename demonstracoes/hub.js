@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const demos={
+ people:{label:'Skye People',caption:'Seleção, férias e banco de horas',url:'demonstracao-people/',title:'Skye People · Gestão de pessoas com dados fictícios'},
  limpeza:{label:'Produtos de limpeza',caption:'PDV, preço por volume e conta do cliente · simulação',url:'demonstracao-limpeza/',title:'Demonstração de gestão para lojas de limpeza'},
  agenda:{label:'Barbearias e Salões',caption:'Agenda e avisos pelo celular',url:'demonstracao-agenda/',title:'SKYE Agenda — Barbearias e Salões'},
  moda:{label:'Moda e Acessórios',caption:'Vendas, variações e recebimentos pelo celular',url:'demonstracao-moda/index.html',title:'SKYE Lojas — Moda e Acessórios'},
