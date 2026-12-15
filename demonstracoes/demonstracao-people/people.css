@@ -30,7 +30,7 @@ h2{font-size:1.32rem;letter-spacing:-.025em}
 .row:nth-child(2) .initial{background:#d7f4eb;color:#126650}
 .row:nth-child(3) .initial{background:#fff0c9;color:#835502}
 .pill{font-size:.75rem;color:#1a537f;font-weight:650}
-#detail>small{font-weight:700;color:var(--blue);letter-spacing:.08em}
+#detail>small:first-child{font-weight:700;color:var(--blue);letter-spacing:.08em}
 #detail h2{margin:4px 0 14px}
 h3{font-size:.94rem;margin:16px 0 6px}
 #detail p{font-size:.93rem}
@@ -41,3 +41,50 @@ h3{font-size:.94rem;margin:16px 0 6px}
 .success{color:#116650;font-weight:650;margin-top:12px}
 footer{text-align:center;padding:24px 0}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.top span{font-size:.73rem}nav button{flex:1;font-size:.8rem;padding:10px 4px}nav{gap:3px}.row{padding:9px;gap:6px}.initial{width:30px;height:30px}.person{gap:8px}.top button{padding:9px;font-size:.8rem}.intro p{font-size:.9rem}}
+
+#back{display:none}
+body .skye-tour-welcome button,body .skye-tour-strip button,body .skye-tour-strip .skye-tour-contact,#action,nav button,#reset{min-height:44px}
+body[data-mission]:not([data-mission=""]) :is(.intro,.top,footer,#back){display:none}
+body[data-mission="1"] nav,body[data-mission="3"] nav{display:none}
+body[data-mission="2"] nav button:not(#clock){display:none}
+body[data-mission="2"] #clock{flex:1}
+body[data-mission]:not([data-mission=""]) .workspace{margin:14px auto;max-width:630px;grid-template-columns:1fr}
+body[data-mission]:not([data-mission=""]) .workspace>section:first-child,
+body[data-mission="2"] #action{display:none}
+.amount:last-of-type{background:#eaf3ff;color:#0a438a;border:none;padding:12px;border-radius:9px}
+.amount b{white-space:nowrap}
+@media(max-width:760px){
+ #back{display:block;justify-self:start}
+ .top,main{width:calc(100% - 24px)}
+ .top{gap:8px;padding:9px 0}
+ .top img{width:46px}
+ .top span{font-size:.8rem}
+ #reset{white-space:nowrap}
+ .intro{padding:18px;gap:10px}
+ .intro h1{font-size:1.9rem;margin:3px 0}
+ .intro a{padding:10px 12px;min-height:44px}
+ nav{margin:12px 0}
+ nav button{font-size:.86rem;line-height:1.2;padding:9px 5px}
+ .workspace{gap:12px}
+ .workspace section{padding:15px}
+ .person{min-width:0}
+ .row{padding:11px 8px;gap:4px}
+ .pill{text-align:right}
+ body .skye-tour-welcome{padding:20px}
+ body .skye-tour-welcome button{width:100%}
+ body .skye-tour-strip{gap:6px;padding:8px 10px;font-size:14px}
+ body .skye-tour-strip p{flex:1 1 145px}
+ body .skye-tour-strip button{font-size:13px;padding:7px 9px}
+ .skye-tour-strip:has(.skye-tour-contact){position:static}
+ body[data-mission]:not([data-mission=""]) .workspace{margin:10px auto}
+ body[data-mission]:not([data-mission=""]) .amount{padding:6px 4px}
+ body[data-mission]:not([data-mission=""]) h3{margin:8px 0 4px}
+ body[data-mission]:not([data-mission=""]) .box{margin:7px 0;padding:10px}
+ body[data-mission]:not([data-mission=""]) #detail h2{margin-bottom:6px}
+}
+@media(max-width:350px){
+ .initial{display:none}
+ .top span{font-size:.75rem}
+ .workspace section{padding:12px}
+ .skye-tour-welcome img{width:55px}
+}

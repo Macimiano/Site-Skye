@@ -35,3 +35,8 @@
 .hub-nav button[data-demo="corte-certo"]{border-color:#b9a6d8}
 .hub-nav button[data-demo="corte-certo"][aria-selected="true"]{background:#49337b;border-color:#49337b;color:#fff}
 @media(max-width:800px){.hub-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hub-nav button{min-width:0;white-space:normal;line-height:1.35;min-height:54px}}
+
+@media(max-width:800px){
+ .hub-demo-frame:has(#hub-iframe[src="demonstracao-people/"]) #hub-iframe{height:94vh;height:94dvh;min-height:0}
+ .hub-demo-frame:has(#hub-iframe[src="demonstracao-people/"]) .hub-actions>*{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+}

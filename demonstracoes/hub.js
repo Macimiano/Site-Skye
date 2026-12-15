@@ -45,7 +45,10 @@ function chooseShopSegment(which){
  fullscreen.href=url;frame.title='Demonstração de '+shopLabels[which]+' com dados fictícios';
  loader.hidden=false;frame.src=url;changeHash('lojas');
 }
-frame.addEventListener('load',()=>loader.hidden=true);
+frame.addEventListener('load',()=>{
+ loader.hidden=true;
+ if(current==='people') frame.scrollIntoView({block:'center'});
+});
 document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>openDemo(btn.dataset.demo)));
 document.querySelectorAll('[data-shop-segment]').forEach(btn=>btn.addEventListener('click',()=>chooseShopSegment(btn.dataset.shopSegment)));
 changeVersion.addEventListener('click',showShopPicker);

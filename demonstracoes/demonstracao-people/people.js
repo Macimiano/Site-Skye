@@ -45,12 +45,17 @@ function draw(){
  action=done?'Estornar crédito':'Aprovar horas extras'
  message='Crédito lançado. As marcações originais foram preservadas.'
  }
- $('#detail').innerHTML=`<small>${({jobs:'CANDIDATURA',leave:'FÉRIAS',clock:'ESPELHO DO DIA'})[mode]}</small><h2>${name}</h2>${body}${done?'<p class="success">✓ '+message+'</p>':''}<button id="action" class="${done?'':'primary'}">${action}</button>`
+ $('#detail').innerHTML=`<small>${({jobs:'CANDIDATURA',leave:'FÉRIAS',clock:'ESPELHO DO DIA'})[mode]}</small><h2>${name}</h2>${body}${done?'<p class="success">✓ '+message+'</p>':''}<button id="action" data-mode="${mode}" class="${done?'':'primary'}">${action}</button>`
  $('#action').onclick=()=>{if(done)applied.delete(key);else applied.add(key);draw();$('#action').focus({preventScroll:true})}
 }
-$('#list').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;selected=Number(btn.dataset.person);draw();$('#list [aria-pressed=true]').focus({preventScroll:true})}
+$('#list').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;selected=Number(btn.dataset.person);draw();$('#list [aria-pressed=true]').focus({preventScroll:true});if(matchMedia('(max-width:760px)').matches)reveal($('#detail'))}
 for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{mode=btn.id;selected=0;draw()}
+function reveal(el){
+ const top=el.getBoundingClientRect().top-$('.skye-tour-strip').offsetHeight-10
+ window.scrollBy(0,top)
+}
+$('#back').onclick=()=>{reveal($('nav'));$('#list [aria-pressed=true]').focus({preventScroll:true})}
 function reset(){applied.clear();mode='jobs';selected=0;draw()}
-$('#reset').onclick=reset
+$('#reset').onclick=()=>{document.querySelector('[data-skye-end]')?.click();reset();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-skye-start]'))reset()},true)
 draw()

@@ -150,7 +150,11 @@
       step.event === 'submit' ? control.querySelector('button[type=submit], button:not([type])') : control
     ).filter(control => control?.getClientRects().length);
     for (const control of controls) control.classList.add('skye-tour-target');
-    if (scroll && controls.length && controls[0].getBoundingClientRect().top < strip.offsetHeight) {
+    if (scroll && controls.length && demo==='people') {
+      const rect=controls[0].getBoundingClientRect();
+      if(rect.bottom>innerHeight-12) window.scrollBy(0,rect.bottom-innerHeight+12);
+      else if(rect.top<strip.offsetHeight+10) window.scrollBy(0,rect.top-strip.offsetHeight-10);
+    } else if (scroll && controls.length && controls[0].getBoundingClientRect().top < strip.offsetHeight) {
       controls[0].scrollIntoView({block: 'center'});
     }
   }
@@ -167,6 +171,15 @@
           '<a class="skye-tour-contact" href="' + contact + '" target="_blank" rel="noopener noreferrer">Falar com a SKYE pelo WhatsApp</a>' +
           '<button type="button" data-skye-replay>Repetir tour</button>'
         : '<button type="button" data-skye-replay>Ver tour guiado</button>';
+    if(demo==='people'){
+      document.body.dataset.mission=step ? String(index+1) : '';
+      if(completed) {
+        const message = strip.querySelector('p');
+        message.querySelector('strong').textContent = 'Tour concluído!';
+        message.lastChild.textContent = ' Ana recebeu 45 min de crédito. O saldo passou de 00:45 para 01:30.';
+      }
+      if(step || completed) window.scrollTo(0,0);
+    }
     highlight(true);
   }
   function start() {
@@ -191,6 +204,7 @@
     const step = tour.steps[index];
     if (!step || event.type !== step.event || transitionPending) return;
     const control = event.target.closest?.(step.selector);
+    if (demo==='people' && control && control.id==='action' && control.dataset.mode!==(index===0?'jobs':'clock')) return;
     if (!control || control.disabled || (step.matches && !step.matches(control.value))) return;
     const current = index;
     transitionPending = true;
